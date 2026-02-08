@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <script>
+    if (location.pathname.endsWith("/app1")) location.replace(location.pathname + "/");
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resume Matcher + AI Resume Builder</title>
+  <meta name="description" content="Paste your resume + job description, get ATS keyword gaps, generate an AI-optimized resume, and download PDF." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">RM</div>
+        <div class="titleBlock">
+          <h1>Resume Matcher</h1>
+          <p>ATS match + missing keywords + AI rewrite + PDF export</p>
+	 <p> Created by: Mohammad Jowkari</p>
+        </div>
+      </div>
+
+      <div class="headerActions">
+        <button id="themeToggle" class="btn ghost" type="button" aria-label="Toggle theme">
+          <span class="icon">☾</span>
+          <span class="text">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- LEFT: INPUTS -->
+      <section class="card">
+        <div class="cardHeader">
+          <h2>Inputs</h2>
+          <p>Paste your full resume + job description. Then analyze or generate.</p>
+        </div>
+
+        <div class="field">
+          <label for="resumeText">Resume</label>
+          <textarea id="resumeText" placeholder="Paste your full resume text here..."></textarea>
+          <div class="hintRow">
+            <span class="hint" id="resumeCount">0 chars</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="jobText">Job Description</label>
+          <textarea id="jobText" placeholder="Paste the full job description here..."></textarea>
+          <div class="hintRow">
+            <span class="hint" id="jobCount">0 chars</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="optionsGrid">
+          <div class="opt">
+            <label for="toneSelect">Tone</label>
+            <select id="toneSelect">
+              <option value="Professional">Professional</option>
+              <option value="Confident" selected>Confident</option>
+              <option value="Executive">Executive</option>
+              <option value="Friendly">Friendly</option>
+            </select>
+          </div>
+          <div class="opt">
+            <label for="bulletSelect">Bullet Length</label>
+            <select id="bulletSelect">
+              <option value="Short" selected>Short</option>
+              <option value="Medium">Medium</option>
+              <option value="Detailed">Detailed</option>
+            </select>
+          </div>
+          <div class="opt">
+            <label for="senioritySelect">Seniority</label>
+            <select id="senioritySelect">
+              <option value="Entry-level">Entry-level</option>
+              <option value="Mid-level" selected>Mid-level</option>
+              <option value="Senior">Senior</option>
+              <option value="Manager">Manager</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="analyzeBtn" class="btn" type="button">Analyze Keywords</button>
+          <button id="generateBtn" class="btn primary" type="button">Generate AI Resume</button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <div class="tiny">
+          Tip: Keep it honest — the AI will rewrite your wording, not invent experience.
+        </div>
+      </section>
+
+      <!-- RIGHT: RESULTS + OUTPUT -->
+      <section class="stack">
+        <section class="card">
+          <div class="cardHeader">
+            <h2>ATS Match Results</h2>
+            <p>Score + missing keywords + suggestions.</p>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="metricLabel">Match Score</div>
+              <div class="metricValue"><span id="matchScore">-</span><span class="metricUnit">%</span></div>
+            </div>
+            <div class="metric">
+              <div class="metricLabel">Keywords Found</div>
+              <div class="metricValue" id="foundCount">-</div>
+            </div>
+            <div class="metric">
+              <div class="metricLabel">Phrases Matched</div>
+              <div class="metricValue" id="phraseHit">-</div>
+            </div>
+          </div>
+
+          <div class="twoCols">
+            <div>
+              <h3>Missing Keywords</h3>
+              <ul id="missingKeywords" class="list"></ul>
+            </div>
+            <div>
+              <h3>Missing Phrases</h3>
+              <ul id="missingPhrases" class="list"></ul>
+            </div>
+          </div>
+
+          <h3>Suggestions</h3>
+          <ul id="suggestions" class="list"></ul>
+        </section>
+
+        <section class="card">
+          <div class="cardHeader rowBetween">
+            <div>
+              <h2>Generated Resume</h2>
+              <p>Edit if you want, then export PDF.</p>
+            </div>
+            <div class="miniActions">
+              <button id="copyBtn" class="btn ghost" type="button" disabled>Copy</button>
+              <button id="downloadPdfBtn" class="btn primary" type="button" disabled>Download PDF</button>
+            </div>
+          </div>
+
+          <textarea id="resumeJson" class="mono" placeholder="Your AI-generated resume will appear here..."></textarea>
+          <div class="hintRow">
+            <span class="hint" id="outCount">0 chars</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Built for real ATS use — simple, clean, fast.</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
